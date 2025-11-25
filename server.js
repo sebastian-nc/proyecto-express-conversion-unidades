@@ -4,6 +4,20 @@ const PORT = 3000
 const app = express()
 app.use(express.json())
 
+const unidades = {
+    "m": {
+        "cm": 100,
+        "km": 0.001,
+    },
+    "cm": {
+        "m": 0.01,
+        "km": 0.00001
+    },
+    "km": {
+        "m": 1000,
+        "cm": 100000,
+    }
+}
 
 
 
