@@ -1,3 +1,5 @@
+const { conversionSchema } = require('./schema/conversion.schema')
+
 const express = require('express');
 const PORT = 3000
 
@@ -19,16 +21,14 @@ const unidades = {
     }
 }
 
-app.post('/unidad/conversion', (req, res) => {
-    const { unidad, numero, convertir_a } = req.body;
+app.post('/unidad/conversion', async (req, res) => {
+    const { data, success, error } = await conversionSchema.safeParseAsync(req.body);
 
-    const existeUnidad = Object.keys(unidades).includes(unidad);
-    if (!existeUnidad) return res.send(`${unidad} no existe, usa estas unidades ${Object.keys(unidades)}`);
+    if (!success) {
+        return res.json(JSON.parse(error))
+    }
 
-    const existeUnidadConversion = Object.keys(unidades[unidad]).includes(convertir_a);
-    if (!existeUnidadConversion) return res.send(`${convertir_a} no existe, unidades disponibles ${Object.keys(unidades[unidad])}`);
-    
-    if (typeof(numero) == 'string') return res.send(`El valor ${numero} no es un numero`);
+    const { unidad, numero, convertir_a } = data;
 
     const valorUnidad = unidades[unidad][convertir_a];
 
