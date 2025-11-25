@@ -43,6 +43,5 @@ app.listen(PORT, (error) => {
         if (error.code == 'EADDRINUSE') return console.log(`El numero de puerto ${PORT} esta uso.`)
         console.log('Ocurrio un error ', error.message)
     }
-
-    console.log(`Inicialiazando en: http://localhost:${PORT}`)
+    console.log(`✅Servidor: http://localhost:${PORT}`)
 })
