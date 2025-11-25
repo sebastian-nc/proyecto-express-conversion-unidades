@@ -21,6 +21,24 @@ const unidades = {
     }
 }
 
+app.get('/unidad/conversion/:unidad', (req, res) => {
+    const { unidad } = req.params
+
+    const unidadesKeys = Object.keys(unidades)
+
+    if (!unidadesKeys.includes(unidad)) {
+        return res.json({
+            message: `${unidad} no encontrada`,
+            details: `Unidades disponibles ${unidadesKeys}`
+        })
+    }
+
+    res.json({
+        message: `Un ${unidad} equivale a..`,
+        details: unidades[unidad]
+    })
+})
+
 app.post('/unidad/conversion', async (req, res) => {
     const { data, success, error } = await conversionSchema.safeParseAsync(req.body);
 
